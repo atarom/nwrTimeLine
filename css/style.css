@@ -21,7 +21,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,li
 #status.error{color:var(--danger)}
 main{display:flex;flex:1;min-height:0;gap:12px;overflow:hidden}
 #leftPane,#rightPane{width:50%;min-width:0;display:flex;flex-direction:column;min-height:0}
-#summary{padding:0 3px 8px;color:var(--muted);font-size:12px}
+#summaryBar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 3px 8px}
+#summary{color:var(--muted);font-size:12px;flex:1;min-width:0}
+#calculateLengths{font-size:12px;padding:4px 8px}
+.way-length,.way-delta{font-variant-numeric:tabular-nums}
+.way-delta.increase{color:#a7eea2}
+.way-delta.decrease{color:#ffb49f}
+.way-delta.neutral{color:var(--muted)}
 #versionList{flex:1;overflow:auto;list-style:none;padding:0 2px 0 0;margin:0;min-height:0;scrollbar-color:#506675 var(--bg);scrollbar-width:thin}
 #versionList li{padding:10px 11px;background:var(--panel);margin:0 0 6px;cursor:pointer;border:1px solid #394952;border-left:3px solid transparent;border-radius:6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;line-height:1.45;overflow-wrap:anywhere}
 #versionList li>div+div{border-left:1px solid #ffffff12;padding-left:12px}

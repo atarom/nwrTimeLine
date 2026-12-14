@@ -18,12 +18,18 @@ with sync_playwright() as p:
     page.select_option('#engine','osm')
     page.click('#loadElement')
     page.wait_for_function('trace.version===1')
+    assert page.locator('#versionList li').nth(0).locator('.way-length').inner_text()!='—'
+    assert page.locator('#versionList li').nth(0).locator('.way-delta').inner_text()=='—'
+    assert page.locator('#versionList li').nth(1).locator('.way-length').inner_text()=='—'
+    assert page.locator('#calculateLengths').is_visible()
     def move(i,release=False):
         return page.evaluate('''([i,release])=>{const s=document.querySelector('#slider');s.value=i;s.dispatchEvent(new Event('input',{bubbles:true}));if(release)s.dispatchEvent(new Event('change',{bubbles:true}));return {version:trace.version,clears:trace.clears,requests:trace.requests.length,selection:document.querySelector('#selection').textContent,geo:document.querySelector('#geo').disabled}}''',[i,release])
     before=page.evaluate('trace.clears')
     state=move(1,True)
     assert state['version']==1 and state['clears']==before and state['geo'] and 'mapa: v1' in state['selection'],state
     page.wait_for_function('trace.version===2')
+    assert page.locator('#versionList li').nth(1).locator('.way-delta').inner_text().startswith('+')
+    assert 'increase' in page.locator('#versionList li').nth(1).locator('.way-delta').get_attribute('class')
     state=move(0)
     assert state['version']==1 and not state['geo'],state
     state=move(1)
@@ -50,6 +56,18 @@ with sync_playwright() as p:
     assert page.evaluate('trace.version===2')
     move(3)
     page.wait_for_function('trace.version===null && document.querySelector("#selection").textContent.includes("Eliminado")')
+    assert page.locator('#geo').is_disabled()
+    assert page.locator('#versionList li').nth(3).locator('.way-length').inner_text()=='—'
+    before=page.evaluate('trace.clears')
+    page.click('#calculateLengths')
+    page.wait_for_function('trace.requests.filter(v=>v==="node/4/history.json").length===2')
+    page.click('#cancel')
+    assert page.locator('#versionList li').nth(2).locator('.way-length').inner_text()=='—'
+    page.click('#calculateLengths')
+    page.wait_for_function('document.querySelector("#status").textContent.includes("3/3 versiones disponibles")')
+    assert page.locator('#versionList li').nth(2).locator('.way-delta').inner_text().startswith('+')
+    assert page.locator('#calculateLengths').is_disabled()
+    assert page.evaluate('trace.version===null && trace.clears==='+str(before))
     assert page.locator('#geo').is_disabled()
     assert not errors,errors
     print('Slider: caché inmediata, sin borrado anticipado, cancelación, capa persistente, proyección, bloqueo, cambio sin animación y versión eliminada: OK')
