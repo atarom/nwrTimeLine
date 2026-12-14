@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>nwrTimeLine</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10.11.0/ol.css">
-<link rel="stylesheet" href="css/style.css?v=1.0.7">
+<link rel="stylesheet" href="css/style.css">
 <script defer src="https://cdn.jsdelivr.net/npm/ol@10.11.0/dist/ol.js"></script>
-<script type="module" src="js/app.js?v=1.0.7"></script>
+<script type="module" src="js/app.js"></script>
 </head>
 <body>
 <header><h1>&gt; &gt; nwrTimeLine &gt; &gt;</h1><form id="inputContainer"><select id="elementType" aria-label="Tipo"><option value="way">Way</option><option value="node">Node</option><option value="relation">Rel</option></select><input id="elementId" placeholder="Element ID" inputmode="numeric" required pattern="[1-9][0-9]*" aria-label="ID"><input type="number" id="vMin" min="1" placeholder="v. mín" aria-label="Versión mínima"><input type="number" id="vMax" min="1" placeholder="v. máx" aria-label="Versión máxima"><select id="engine" aria-label="Motor"><option value="auto">AUTO</option><option value="overpass">OVERPASS</option><option value="osm">OSM API</option></select><select id="overpassServer" aria-label="Servidor Overpass"><option value="vk">VK Maps</option><option value="fossgis">FOSSGIS</option><option value="coffee">Private.coffee</option><option value="custom">Personalizado</option></select><input id="customServer" type="url" placeholder="https://…/api/interpreter" aria-label="URL del servidor Overpass" hidden><button id="loadElement">Load Element</button><button type="button" id="cancel" disabled>Cancelar</button><button type="button" id="toggleZoomLock">🔓 Zoom</button><button type="button" id="infoIcon" aria-expanded="false">Info</button></form></header>

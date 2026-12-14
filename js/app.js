@@ -1,9 +1,9 @@
 import {Cache} from './cache.js';
-import {OSM,abort} from './osm.js?v=1.0.3';
-import {reconstruct,wayLength} from './geometry.js?v=1.0.7';
-import {overpass,SERVERS,serverEndpoint} from './overpass.js?v=1.0.2';
+import {OSM,abort} from './osm.js';
+import {reconstruct,wayLength} from './geometry.js';
+import {overpass,SERVERS,serverEndpoint} from './overpass.js';
 import {download} from './export.js';
-import {createMap} from './map.js?v=1.0.5';
+import {createMap} from './map.js';
 const $=id=>document.getElementById(id);
 const ui=Object.fromEntries(['inputContainer','elementType','elementId','vMin','vMax','engine','overpassServer','customServer','loadElement','cancel','toggleZoomLock','infoIcon','notes','clearCache','status','summary','calculateLengths','versionList','slider','selection','retry','geo','gpx','stats'].map(id=>[id,$(id)]));
 const cache=new Cache();
